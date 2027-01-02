@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Run OpenTofu commands
         shell: nix shell --inputs-from .. nixpkgs#opentofu --quiet --command bash {0}
         env:
@@ -73,7 +73,7 @@ jobs:
         with:
           name: tfplan-destroy-encrypted-${{ github.event.inputs.tf-workspace }}
           path: ${{ github.workspace }}/infra
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Decrypt OpenTofu plan file
         env:
           SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
